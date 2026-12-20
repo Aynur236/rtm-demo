@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>if(!matchMedia("(prefers-reduced-motion: reduce)").matches&&scrollY<10){document.documentElement.classList.add("intro");setTimeout(function(){document.documentElement.classList.remove("intro")},7000)}</script>
 <script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 </head>
 <body>
@@ -46,7 +47,10 @@
 <main>
 
 <section class="hero" id="hero" aria-label="Главный экран">
-  <img class="hero-video" src="media/hero-poster.jpg" alt="" aria-hidden="true">
+  <video class="hero-video" muted playsinline preload="auto" aria-hidden="true">
+    <source src="media/intro-m.mp4" type="video/mp4" media="(max-width: 760px)">
+    <source src="media/intro.mp4" type="video/mp4">
+  </video>
   <div class="hero-shade" aria-hidden="true"></div>
   <div class="hero-title">
     <p class="kicker" data-bind="hero.kicker"></p>
@@ -60,7 +64,7 @@
     </div>
     <p class="hero-addr"><span data-bind="city"></span> · <span data-bind="hours"></span></p>
   </div>
-  
+  <button class="hero-replay" type="button" aria-label="Повторить заставку" hidden>↻</button>
 </section>
 
 <section class="trust" aria-label="Коротко о нас">

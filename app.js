@@ -21,9 +21,25 @@
   $$("[data-href]").forEach((el) => { el.href = hrefs[el.dataset.href]; });
 
   /* ---------- главный экран: фары → надпись ---------- */
-  const hero = $("#hero"), reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hero = $("#hero"), video = $(".hero-video"), replay = $(".hero-replay");
+  const LIGHTS_ON = 3.25; // секунда, когда загорается фара
+  const POSTER = matchMedia("(max-width: 760px)").matches ? "media/hero-poster-m.jpg" : "media/hero-poster.jpg"; // кадр с горящей фарой — если видео не играет
   const showUi = () => document.documentElement.classList.remove("intro");
-  hero.classList.add("lit"); showUi();
+  const light = () => { hero.classList.add("lit"); showUi(); };
+  addEventListener("scroll", showUi, { once: true, passive: true }); // начал листать — интерфейс сразу
+  const still = () => { video.poster = POSTER; light(); };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce) { video.removeAttribute("autoplay"); still(); }
+  else {
+    video.addEventListener("timeupdate", () => { if (video.currentTime >= LIGHTS_ON) light(); });
+    video.addEventListener("ended", () => { light(); replay.hidden = false; });
+    const p = video.play();
+    if (p && p.catch) p.catch(still); // автозапуск запрещён — сразу показываем надпись на финальном кадре
+    setTimeout(() => { if (video.paused || video.readyState < 2) still(); }, 6000); // страховка, если видео не загрузилось
+  }
+  replay.addEventListener("click", () => {
+    hero.classList.remove("lit"); replay.hidden = true; video.currentTime = 0; video.play().catch(light);
+  });
 
   /* ---------- волна при нажатии на кнопки ---------- */
   const RIPPLE = ".btn, .chip, .opt, .quiz-back";
