@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>RTM Detailing, Салават: концепт сайта (демо)</title>
+<meta name="description" content="Демо-концепт сайта детейлинга RTM Detailing (Салават). Не официальный сайт.">
+<meta name="theme-color" content="#060606">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body>
+
+<div class="demo-bar" role="note">
+  Демо-версия сайта, цены и тексты примерные<span class="demo-long">. Не официальный сайт <span data-bind="brand"></span></span>.
+  <a data-href="realSite" target="_blank" rel="noopener">Канал</a>
+</div>
+
+<header class="top" id="top">
+  <a class="logo" href="#hero" aria-label="На главный экран">
+    <span class="logo-mark" aria-hidden="true"></span>
+    <span class="logo-text"><b data-bind="brandShort"></b><small data-bind="brandSub">Detailing</small></span>
+  </a>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#services">Услуги</a>
+    <a href="#quiz">Подбор</a>
+    <a href="#calc">Калькулятор</a>
+    <a href="#pack">Комплекс</a>
+    <a href="#school" data-bind="school.nav">Обучение</a>
+    <a href="#contacts">Контакты</a>
+  </nav>
+  <div class="top-cta">
+    <a class="top-phone" data-href="tel"><span data-bind="phone"></span></a>
+    <a class="btn btn-ghost btn-sm" data-href="wa" target="_blank" rel="noopener">Telegram</a>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Светлая тема" title="Сменить тему">
+      <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="hero" aria-label="Главный экран">
+  <img class="hero-video" src="media/hero-poster.jpg" alt="" aria-hidden="true">
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="hero-title">
+    <p class="kicker" data-bind="hero.kicker"></p>
+    <h1 data-bind="hero.title"></h1>
+  </div>
+  <div class="hero-bottom">
+    <p class="hero-sub" data-bind="hero.sub"></p>
+    <div class="hero-btns">
+      <a class="btn btn-gold" href="#calc">Посчитать стоимость</a>
+      <a class="btn btn-ghost" href="#booking">Записаться</a>
+    </div>
+    <p class="hero-addr"><span data-bind="city"></span> · <span data-bind="hours"></span></p>
+  </div>
+  
+</section>
+
+<section class="trust" aria-label="Коротко о нас">
+  <ul id="trust"></ul>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Услуги</p>
+      <h2 data-bind="servicesTitle">Кузов, защита и уход в одном боксе</h2>
+    </div>
+    <div class="filter" id="filter" role="tablist" aria-label="Категории услуг"></div>
+    <div class="cards" id="cards"></div>
+    <div class="more-wrap"><button class="btn btn-line" id="moreBtn" type="button">Показать ещё</button></div>
+  </div>
+</section>
+
+<section class="section quiz" id="quiz">
+  <div class="wrap quiz-head">
+    <h2><span data-bind="quiz.title"></span><br><mark><span data-bind="quiz.mark"></span></mark></h2>
+    <p class="quiz-step" id="quizStep"></p>
+    <p class="quiz-q" id="quizQ"></p>
+  </div>
+  <div class="cars" id="cars" role="group" aria-roledescription="карусель" aria-label="Тип кузова">
+    <div class="cars-word" id="carsWord" aria-hidden="true"></div>
+    <div class="cars-name" id="carsName" aria-live="polite"></div>
+    <button class="cars-arrow cars-prev" type="button" aria-label="Предыдущий кузов">‹</button>
+    <button class="cars-arrow cars-next" type="button" aria-label="Следующий кузов">›</button>
+  </div>
+  <div class="wrap">
+    <div class="quiz-opts" id="quizOpts" hidden></div>
+    <div class="quiz-done" id="quizDone" hidden>
+      <ul id="quizSum"></ul>
+      <a class="btn btn-gold" id="quizSend" target="_blank" rel="noopener">Получить расчёт (демо)</a>
+      <p class="muted small" style="margin-top:12px">Это демо: в рабочей версии ответы уйдут мастеру готовым сообщением.</p>
+      <button class="again" type="button" id="quizAgain">Пройти заново</button>
+    </div>
+    <div class="quiz-nav" id="quizNav">
+      <button class="quiz-back" type="button" id="quizBack" aria-label="Назад">←</button>
+      <button class="btn btn-gold" type="button" id="quizNext">Следующий вопрос →</button>
+    </div>
+  </div>
+</section>
+
+<section class="section pack" id="pack">
+  <div class="wrap pack-grid">
+    <div>
+      <p class="eyebrow" data-bind="pack.eyebrow"></p>
+      <h2 data-bind="pack.name"></h2>
+      <p class="pack-note" data-bind="pack.note"></p>
+      <div class="pack-price"><span id="packPrice"></span><small>за всё</small></div>
+      <div class="pack-btns">
+        <a class="btn btn-gold" href="#booking" data-service="pack">Записаться на комплекс</a>
+        <span class="muted small" data-bind="pack.aside"></span>
+      </div>
+    </div>
+    <ol class="pack-list" id="packList"></ol>
+  </div>
+</section>
+
+<section class="section calc" id="calc">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Калькулятор</p>
+      <h2>Посчитайте стоимость за минуту</h2>
+    </div>
+    <div class="calc-grid">
+      <div class="calc-form">
+        <fieldset>
+          <legend>1. Тип машины</legend>
+          <div class="seg" id="classes"></div>
+        </fieldset>
+        <fieldset>
+          <legend>2. Что нужно сделать</legend>
+          <div class="checks" id="checks"></div>
+        </fieldset>
+      </div>
+      <aside class="calc-sum" aria-live="polite">
+        <p class="muted small">Ориентировочно</p>
+        <p class="sum" id="sum">0 ₽</p>
+        <ul class="sum-list" id="sumList"></ul>
+        <div class="sum-hint" id="sumHint" hidden></div>
+        <a class="btn btn-gold btn-block" id="sendCalc" target="_blank" rel="noopener">Отправить расчёт (демо)</a>
+        <p class="muted small">Цены в демо условные. В рабочей версии расчёт уйдёт мастеру в мессенджер.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <div class="head">
+      <p class="eyebrow">Как мы работаем</p>
+      <h2>Цена известна до начала работ</h2>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="brands" aria-label="С какими машинами работаем">
+  <div class="marquee"><div class="marquee-track" id="brands"></div></div>
+</section>
+
+<section class="section school" id="school">
+  <div class="wrap school-grid">
+    <div class="school-card">
+      <p class="eyebrow" data-bind="school.eyebrow"></p>
+      <h2 data-bind="school.title"></h2>
+      <p data-bind="school.text"></p>
+      <ul class="ticks" id="schoolPoints"></ul>
+      <a class="btn btn-gold" data-href="waSchool" target="_blank" rel="noopener" data-bind="school.btn"></a>
+    </div>
+    <div class="school-side">
+      <div class="big-num" data-bind="school.big"></div>
+      <p data-bind="school.side"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap narrow">
+    <div class="head">
+      <p class="eyebrow">Вопросы</p>
+      <h2>Что спрашивают чаще всего</h2>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </div>
+</section>
+
+<section class="section booking" id="booking">
+  <div class="wrap booking-grid">
+    <div>
+      <p class="eyebrow">Запись</p>
+      <h2>Выберите время — мастер подтвердит</h2>
+      <p class="muted">В рабочей версии заявка придёт мастеру в мессенджер готовым сообщением.</p>
+    </div>
+    <form class="form" id="form" novalidate>
+      <label>Ваше имя<input name="name" autocomplete="name" required></label>
+      <label>Телефон<input name="phone" type="tel" autocomplete="tel" inputmode="tel" required placeholder="+7"></label>
+      <label>Марка и модель<input name="car" placeholder="Например, Camry 70"></label>
+      <label>Услуга<select name="service" id="serviceSelect"></select></label>
+      <div class="row2">
+        <label>День<input name="date" type="date" required></label>
+        <label>Время<select name="time" id="timeSelect"></select></label>
+      </div>
+      <p class="form-note">Это демо: заявка никуда не отправляется. В рабочей версии она придёт владельцу в мессенджер.</p>
+      <p class="form-demo" id="formDemo" role="status" hidden></p>
+      <p class="form-err" id="formErr" hidden></p>
+      <button class="btn btn-gold btn-block" type="submit">Отправить заявку (демо)</button>
+    </form>
+  </div>
+</section>
+
+<section class="section contacts" id="contacts">
+  <div class="wrap contacts-grid">
+    <div>
+      <p class="eyebrow">Контакты</p>
+      <h2><span data-bind="city"></span></h2>
+      <p class="muted" data-bind="hours"></p>
+      <p class="contact-phone"><a data-href="tel" data-bind="phone"></a></p>
+      <div class="contact-btns">
+        <a class="btn btn-gold" data-href="wa" target="_blank" rel="noopener">Telegram</a>
+        <a class="btn btn-ghost" data-href="ig" target="_blank" rel="noopener">Instagram</a>
+        <a class="btn btn-ghost" data-href="route" target="_blank" rel="noopener">Маршрут</a>
+      </div>
+    </div>
+    <div class="map" id="map"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <p>Демо-версия сайта, цены и тексты примерные. Концепт для <span data-bind="brand"></span>, не официальный сайт: часы работы условные, заявки не отправляются. Фото из публичного Telegram-канала RTM Detailing.</p>
+</footer>
+
+<div class="mbar" aria-label="Быстрые действия">
+  <a class="btn btn-gold" href="#calc" id="mbarCalc">Посчитать</a>
+  <a class="btn btn-ghost" data-href="wa" target="_blank" rel="noopener">Telegram</a>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
